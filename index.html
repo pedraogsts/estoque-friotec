@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B5FBF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Estoque" />
+  <title>Estoque de Peças | Metalfrio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="auth-screen" id="authScreen">
+    <form class="auth-card" id="formAuth" autocomplete="on">
+      <div class="brand auth-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17.5 12 22l9-4.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>METALFRIO</strong>
+          <small>Estoque de Peças</small>
+        </div>
+      </div>
+      <h1>Entrar</h1>
+      <div class="field">
+        <label for="authEmail">E-mail</label>
+        <input type="email" id="authEmail" name="email" autocomplete="username" required />
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="authPass">Senha</label>
+        <input type="password" id="authPass" name="password" autocomplete="current-password" required />
+      </div>
+      <p class="auth-error" id="authError" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block" id="btnAuth" style="margin-top:16px">Entrar</button>
+      <p class="hint auth-foot">Acesso criado pelo administrador. Esqueceu a senha? Peça a ele para redefinir.</p>
+    </form>
+  </div>
+
+  <div class="app" id="appShell" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17.5 12 22l9-4.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>METALFRIO</strong>
+          <small>Estoque de Peças</small>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Seções">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Painel
+        </button>
+        <button class="nav-item" data-view="busca">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+          Buscar peça
+        </button>
+        <button class="nav-item" data-view="movimentos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4m0 0L3 8m4-4 4 4"/><path d="M17 4v16m0 0 4-4m-4 4-4-4"/></svg>
+          Movimentações
+        </button>
+        <button class="nav-item" data-view="pecas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>
+          Peças
+        </button>
+        <button class="nav-item" data-view="pessoas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+          Pessoas
+        </button>
+        <button class="nav-item" data-view="alertas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg>
+          Alertas <em class="nav-badge" id="navAlertCount"></em>
+        </button>
+        <button class="nav-item" data-view="dados">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+          Banco de dados
+        </button>
+        <button class="nav-item" data-view="admin" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          Administrador
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user-box" id="userBox" hidden>
+          <strong id="userName"></strong>
+          <small id="userRole"></small>
+        </div>
+        <button class="btn btn-primary btn-block" id="btnNovaMovSide">Entrada / Saída</button>
+        <button class="btn btn-block" id="btnLogout">Sair</button>
+        <small id="dbStatus">Banco na nuvem</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="viewTitle">Painel</h1>
+        <div class="topbar-actions">
+          <div class="search-field">
+            <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+            <input type="search" id="quickSearch" placeholder="Buscar por código, descrição ou cor" autocomplete="off" aria-label="Buscar peça" />
+          </div>
+          <button class="btn btn-primary" id="btnNovaMovTop">Movimentar</button>
+        </div>
+      </header>
+
+      <div class="content" id="content"></div>
+      <footer class="app-footer">
+        <span>© 2026 Pedro Augusto Da Silva Sarmento. Todos os direitos reservados.</span>
+        <span class="footer-sep">•</span>
+        <span class="footer-brand">Desenvolvido por <b>friotec Refrigeração</b></span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+  <div class="toast-wrap" id="toasts"></div>
+
+  <script src="supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="seed-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
